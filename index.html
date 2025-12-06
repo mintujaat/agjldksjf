@@ -1,1 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mintu • Official App Hub</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --card: #0b1020;
+      --accent: #00ff9d;
+      --accent-soft: rgba(0, 255, 157, 0.12);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.4);
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #050816 55%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .card {
+      width: 100%;
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.92));
+      border-radius: 24px;
+      padding: 22px 20px 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(0, 255, 157, 0.08), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.09), transparent 55%);
+      opacity: 1;
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .title {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .title span {
+      background: linear-gradient(120deg, #22c55e, #22d3ee, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .pill strong {
+      color: var(--text-main);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 500;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.7), transparent 55%),
+                  linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #020617;
+      box-shadow:
+        0 10px 22px rgba(34, 197, 94, 0.35),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 26px rgba(34, 197, 94, 0.4),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow:
+        0 6px 14px rgba(34, 197, 94, 0.35),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.98);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:active {
+      transform: translateY(0);
+    }
+
+    .exact-text {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 10px;
+      padding: 8px 9px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .exact-text span {
+      color: var(--accent);
+    }
+
+    .footer {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    .footer small {
+      opacity: 0.9;
+    }
+
+    .dot-row {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .dot-row span {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 32px;
+      }
+      .card {
+        padding: 26px 24px 20px;
+      }
+      .title {
+        font-size: 1.75rem;
+      }
+      .subtitle {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Official app • Mintu</span>
+      </div>
+
+      <h1 class="title">
+        This is the official app made by <span>mintu</span>
+      </h1>
+
+      <p class="subtitle">
+        All tools and apps from mintu will be available here in one place.
+        Bookmark this page and use it as your main hub.
+      </p>
+
+      <div class="pill">
+        <strong>Note:</strong> This is the only official place. If it's not here, it's not from mintu.
+      </div>
+
+      <div class="cta-row">
+        <a href="#tools" class="btn-primary">
+          Open tools
+        </a>
+        <a href="#" class="btn-ghost">
+          Contact support
+        </a>
+      </div>
+
+      <!-- Yaha tumhara original line exact dal diya -->
+      <div class="exact-text">
+        <span>“</span>this is the officail app made by mintu and all tools or apps
+        will are avaible here thankyou<span>”</span>
+      </div>
+
+      <div class="footer">
+        <small>© 2025 mintu • All rights reserved</small>
+        <div class="dot-row">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
